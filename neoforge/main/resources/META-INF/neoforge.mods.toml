@@ -12,7 +12,7 @@ iconFile="assets/theseus/theseus.png"
 logoBlur=false
 authors="Jobert; original Heracles by ThatGravyBoat and contributors"
 description='''
-Theseus is a Fabric and NeoForge fork of Heracles for Minecraft 26.1.2.
+Theseus is a fork of Heracles for Minecraft ${minecraftVersion}.
 
 It lets pack makers create tree-style quests distributed through the config
 folder and is not affiliated with or supported by the original Heracles
@@ -36,41 +36,41 @@ side="BOTH"
 [[dependencies.theseus]]
 modId="resourcefullib"
 type="required"
-versionRange="[4.0.1,)"
+versionRange="[${resourcefulLibVersion},)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.theseus]]
 modId="olympus"
 type="required"
-versionRange="[1.8.4,)"
+versionRange="[${olympusVersion},)"
 ordering="NONE"
 side="CLIENT"
 
 [[dependencies.theseus]]
 modId="resourcefulconfig"
 type="optional"
-versionRange="[4.0.1,)"
+versionRange="[${resourcefulConfigVersion},)"
 ordering="NONE"
 side="CLIENT"
 
 [[dependencies.theseus]]
 modId="roughlyenoughitems"
 type="optional"
-versionRange="[26.1,)"
+versionRange="[${reiVersion},)"
 ordering="AFTER"
 side="CLIENT"
 
 [[dependencies.theseus]]
 modId="openpartiesandclaims"
 type="optional"
-versionRange="[0.31.6,)"
+versionRange="[${openPartiesAndClaimsVersion},)"
 ordering="AFTER"
 side="SERVER"
 
 [[dependencies.theseus]]
 modId="jei"
 type="optional"
-versionRange="[29.0,)"
+versionRange="[${jeiVersion},)"
 ordering="AFTER"
 side="CLIENT"

@@ -1,6 +1,6 @@
 # Shared quest progress and rewards
 
-Install Open Parties and Claims 0.31.6 or newer for Minecraft 26.1.2 on the
+Install Open Parties and Claims 0.33.0 or newer for Minecraft 26.3 on the
 server to integrate its built-in parties. Theseus clients do not need OPAC.
 Theseus does not manage invitations, membership, ranks, or claims. External
 OPAC party providers such as FTB Teams and Argonauts are not supported.

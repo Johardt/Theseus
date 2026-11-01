@@ -1,5 +1,6 @@
 package me.johardt.theseus.client.description;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import me.johardt.theseus.client.TheseusClientOptions;
 import net.minecraft.client.Minecraft;
@@ -150,10 +151,10 @@ public final class MarkdownEditBox extends AbstractTextAreaWidget {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (event.hasControlDown() && event.key() == 90) return event.hasShiftDown() ? redo() : undo();
-        if (event.hasControlDown() && event.key() == 89) return redo();
-        if (event.hasControlDown() && event.key() == 66) { surround("**"); return true; }
-        if (event.hasControlDown() && event.key() == 73) { surround("--"); return true; }
+        if (event.hasControlDown() && event.key() == InputConstants.KEY_Z) return event.hasShiftDown() ? redo() : undo();
+        if (event.hasControlDown() && event.key() == InputConstants.KEY_Y) return redo();
+        if (event.hasControlDown() && event.key() == InputConstants.KEY_B) { surround("**"); return true; }
+        if (event.hasControlDown() && event.key() == InputConstants.KEY_I) { surround("--"); return true; }
         return field.keyPressed(event);
     }
 

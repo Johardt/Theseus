@@ -136,7 +136,7 @@ public final class ServerQuestWorld implements QuestWorld {
     @Override
     public void giveItem(ServerPlayer player, ItemStack stack) {
         deliverItem(stack, player::addItem, remainder -> {
-            var dropped = player.drop(remainder, false);
+            var dropped = player.drop(remainder, false, net.minecraft.util.Prediction.SERVER_ONLY);
             if (dropped != null) {
                 dropped.setNoPickUpDelay();
                 dropped.setTarget(player.getUUID());
@@ -199,7 +199,7 @@ public final class ServerQuestWorld implements QuestWorld {
             if (
                 player.level().structureManager().getStructureWithPieceAt(
                     player.blockPosition(),
-                    holder.value()
+                    net.minecraft.core.HolderSet.direct(holder)
                 ).isValid()
             ) {
                 String id = holder.unwrapKey().orElseThrow().identifier().toString();

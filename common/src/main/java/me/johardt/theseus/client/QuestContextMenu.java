@@ -90,7 +90,7 @@ public final class QuestContextMenu {
         }
         Row row = rows.get(rowIndex);
         if (row.entry().isSeparator()) return Result.CONSUMED;
-        if (button != 0) return Result.CONSUMED;
+        if (button != InputConstants.MOUSE_BUTTON_LEFT) return Result.CONSUMED;
         selectedIndex = row.entryIndex();
         if (!row.entry().enabled()) return Result.CONSUMED;
         activate(selectedIndex);

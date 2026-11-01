@@ -1,7 +1,7 @@
 plugins {
     `java-library`
     `maven-publish`
-    id("net.neoforged.moddev") version "2.0.146"
+    id("net.neoforged.moddev") version "2.0.148"
     idea
 }
 
@@ -39,17 +39,17 @@ repositories {
 }
 
 dependencies {
-    compileOnly("xaero.pac:open-parties-and-claims-neoforge-26.1.2:${property("openPartiesAndClaimsVersion")}")
+    compileOnly("xaero.pac:open-parties-and-claims-neoforge-${property("minecraftVersion")}:${property("openPartiesAndClaimsVersion")}")
     if (providers.gradleProperty("opac").isPresent) {
-        runtimeOnly("xaero.pac:open-parties-and-claims-neoforge-26.1.2:${property("openPartiesAndClaimsVersion")}")
+        runtimeOnly("xaero.pac:open-parties-and-claims-neoforge-${property("minecraftVersion")}:${property("openPartiesAndClaimsVersion")}")
     }
-    implementation("com.teamresourceful.resourcefullib:resourcefullib-neoforge-26.1:${property("resourcefulLibVersion")}")
-    compileOnly("com.teamresourceful.resourcefulconfig:resourcefulconfig-neoforge-26.1:${property("resourcefulConfigVersion")}")
-    runtimeOnly("com.teamresourceful.resourcefulconfig:resourcefulconfig-neoforge-26.1:${property("resourcefulConfigVersion")}")
-    implementation("earth.terrarium.olympus:olympus-neoforge-26.1:${property("olympusVersion")}")
-    jarJar("earth.terrarium.olympus:olympus-neoforge-26.1:${property("olympusVersion")}")
-    compileOnly("mezz.jei:jei-26.1.2-common-api:${property("jeiVersion")}")
-    compileOnly("mezz.jei:jei-26.1.2-neoforge-api:${property("jeiVersion")}")
+    implementation("com.teamresourceful.resourcefullib:resourcefullib-neoforge-${property("minecraftVersion")}:${property("resourcefulLibVersion")}")
+    compileOnly("com.teamresourceful.resourcefulconfig:resourcefulconfig-neoforge-${property("minecraftVersion")}:${property("resourcefulConfigVersion")}")
+    runtimeOnly("com.teamresourceful.resourcefulconfig:resourcefulconfig-neoforge-${property("minecraftVersion")}:${property("resourcefulConfigVersion")}")
+    implementation("earth.terrarium.olympus:olympus-neoforge-${property("minecraftVersion")}:${property("olympusVersion")}")
+    jarJar("earth.terrarium.olympus:olympus-neoforge-${property("minecraftVersion")}:${property("olympusVersion")}")
+    compileOnly("mezz.jei:jei-${property("minecraftVersion")}-common-api:${property("jeiVersion")}")
+    compileOnly("mezz.jei:jei-${property("minecraftVersion")}-neoforge-api:${property("jeiVersion")}")
     compileOnly("me.shedaniel:RoughlyEnoughItems-neoforge:${property("reiVersion")}")
     compileOnly("dev.architectury:architectury-neoforge:${property("architecturyVersion")}")
 
@@ -58,20 +58,20 @@ dependencies {
             runtimeOnly("me.shedaniel:RoughlyEnoughItems-neoforge:${property("reiVersion")}")
             runtimeOnly("dev.architectury:architectury-neoforge:${property("architecturyVersion")}")
         }
-        "jei" -> runtimeOnly("mezz.jei:jei-26.1.2-neoforge:${property("jeiVersion")}")
+        "jei" -> runtimeOnly("mezz.jei:jei-${property("minecraftVersion")}-neoforge:${property("jeiVersion")}")
     }
 
     testImplementation(platform("org.junit:junit-bom:6.0.1"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("com.google.code.gson:gson:2.13.2")
-    testRuntimeOnly("xaero.pac:open-parties-and-claims-neoforge-26.1.2:${property("openPartiesAndClaimsVersion")}")
+    testRuntimeOnly("xaero.pac:open-parties-and-claims-neoforge-${property("minecraftVersion")}:${property("openPartiesAndClaimsVersion")}")
     testCompileOnly(files(sourceSets.main.get().compileClasspath))
     testRuntimeOnly(files(sourceSets.main.get().runtimeClasspath))
     testRuntimeOnly(files(layout.buildDirectory.file(
         "moddev/artifacts/minecraft-patched-${property("neoForgeVersion")}-merged.jar"
     )))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testRuntimeOnly("mezz.jei:jei-26.1.2-common-api:${property("jeiVersion")}")
+    testRuntimeOnly("mezz.jei:jei-${property("minecraftVersion")}-common-api:${property("jeiVersion")}")
 }
 
 neoForge {
@@ -110,14 +110,20 @@ neoForge {
     }
 }
 
-val minecraftVersion: String by project
-val neoForgeVersion: String by project
+val minecraftVersion = property("minecraftVersion") as String
+val neoForgeVersion = property("neoForgeVersion") as String
 
 tasks.processResources {
     val replacements = mapOf(
         "version" to project.version,
         "minecraftVersion" to minecraftVersion,
         "neoForgeVersion" to neoForgeVersion,
+        "resourcefulLibVersion" to project.property("resourcefulLibVersion"),
+        "resourcefulConfigVersion" to project.property("resourcefulConfigVersion"),
+        "olympusVersion" to project.property("olympusVersion"),
+        "openPartiesAndClaimsVersion" to project.property("openPartiesAndClaimsVersion"),
+        "reiVersion" to project.property("reiVersion"),
+        "jeiVersion" to project.property("jeiVersion"),
     )
     inputs.properties(replacements)
     filesMatching("META-INF/neoforge.mods.toml") {

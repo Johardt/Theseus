@@ -20,14 +20,14 @@ public final class TheseusClient {
     );
     public static final KeyMapping OPEN_QUESTS = new KeyMapping(
         "key.theseus.open_quests",
-        InputConstants.Type.KEYSYM,
-        72,
+        InputConstants.Type.KEYBOARD,
+        InputConstants.KEY_H,
         CATEGORY
     );
     public static final KeyMapping TOGGLE_TRACKER = new KeyMapping(
         "key.theseus.toggle_tracker",
-        InputConstants.Type.KEYSYM,
-        74,
+        InputConstants.Type.KEYBOARD,
+        InputConstants.KEY_J,
         CATEGORY
     );
     private static final SoundEvent QUEST_COMPLETE_SOUND = SoundEvent.createVariableRangeEvent(
@@ -65,7 +65,7 @@ public final class TheseusClient {
             QuestClientSnapshot.Kind kind = QuestClientSnapshot.kindOf(incoming);
             if (kind == QuestClientSnapshot.Kind.CHAPTER) {
                 snapshots.accept(incoming);
-                if (Minecraft.getInstance().screen instanceof QuestScreen screen
+                if (Minecraft.getInstance().gui.screen() instanceof QuestScreen screen
                     && screen.snapshots == snapshots) {
                     screen.snapshotChanged();
                 }
@@ -74,13 +74,13 @@ public final class TheseusClient {
             snapshots = new QuestClientSnapshot(incoming);
             if (
                 payload.open() ||
-                Minecraft.getInstance().screen instanceof QuestScreen
+                Minecraft.getInstance().gui.screen() instanceof QuestScreen
             ) {
-                QuestScreen previous = Minecraft.getInstance().screen instanceof QuestScreen screen
+                QuestScreen previous = Minecraft.getInstance().gui.screen() instanceof QuestScreen screen
                     ? screen
                     : payload.open() ? takeDisconnectedEditor() : null;
                 QuestScreen screen = new QuestScreen(snapshots, previous);
-                Minecraft.getInstance().setScreen(screen);
+                Minecraft.getInstance().gui.setScreen(screen);
                 if (kind == QuestClientSnapshot.Kind.INDEX) screen.requestActiveChapter();
             }
         });
@@ -98,7 +98,7 @@ public final class TheseusClient {
                     default -> QuestHud.REWARD_TOAST;
                 };
                 net.minecraft.client.gui.components.toasts.SystemToast.add(
-                    Minecraft.getInstance().getToastManager(),
+                    Minecraft.getInstance().gui.toastManager(),
                     id,
                     Component.literal(payload.title()),
                     Component.literal(payload.detail())
@@ -106,12 +106,12 @@ public final class TheseusClient {
             }
         );
         event.register(QuestNetwork.EditorResultPayload.TYPE, payload -> {
-            if (Minecraft.getInstance().screen instanceof QuestScreen screen) {
+            if (Minecraft.getInstance().gui.screen() instanceof QuestScreen screen) {
                 screen.handleEditorResult(payload);
             }
         });
         event.register(QuestNetwork.OpenQuestFileResultPayload.TYPE, payload -> {
-            if (Minecraft.getInstance().screen instanceof QuestScreen screen) {
+            if (Minecraft.getInstance().gui.screen() instanceof QuestScreen screen) {
                 screen.handleOpenQuestFileResult(payload);
             }
         });
@@ -133,7 +133,7 @@ public final class TheseusClient {
 
     public static void clientLoggedOut(net.minecraft.network.Connection connection) {
         snapshots = new QuestClientSnapshot();
-        if (!(Minecraft.getInstance().screen instanceof QuestScreen screen)) {
+        if (!(Minecraft.getInstance().gui.screen() instanceof QuestScreen screen)) {
             clearDisconnectedEditor();
             return;
         }

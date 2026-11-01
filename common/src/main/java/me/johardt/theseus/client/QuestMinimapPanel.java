@@ -1,5 +1,6 @@
 package me.johardt.theseus.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -150,7 +151,7 @@ final class QuestMinimapPanel {
         }
 
         if (settings.mode() == TheseusClientOptions.MinimapMode.UNDOCKED
-            && button == 0
+            && button == InputConstants.MOUSE_BUTTON_LEFT
             && QuestMinimap.containsGrip(mapBounds, mouseX, mouseY)) {
             repositioning = true;
             navigating = false;
@@ -161,7 +162,7 @@ final class QuestMinimapPanel {
             return Result.consumed();
         }
 
-        if (button == 0 && QuestMinimap.containsBody(mapBounds, mouseX, mouseY)) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT && QuestMinimap.containsBody(mapBounds, mouseX, mouseY)) {
             navigating = true;
             return Result.withAction(new Navigate(mapBounds, mouseX, mouseY));
         }

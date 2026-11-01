@@ -309,7 +309,7 @@ final class QuestAuthoringPanelDrafts {
     }
 
     boolean taskChooserClicked(MouseButtonEvent event, boolean nested) {
-        if (event.input() != 0) return true;
+        if (event.input() != InputConstants.MOUSE_BUTTON_LEFT) return true;
         int left = nested ? panel.taskEditor.taskEditorLeft() + 14 : panel.width - panel.host.detailsWidth() + 16;
         int top = nested ? panel.taskEditor.taskEditorTop() + 38 : 47;
         int chooserWidth = nested ? 232 : panel.host.detailsWidth() - 32;
@@ -330,7 +330,7 @@ final class QuestAuthoringPanelDrafts {
     }
 
     boolean rewardChooserClicked(MouseButtonEvent event, boolean nested) {
-        if (event.input() != 0) return true;
+        if (event.input() != InputConstants.MOUSE_BUTTON_LEFT) return true;
         int left = nested ? panel.rewardEditor.rewardEditorLeft() + 24 : panel.width - panel.host.detailsWidth() + 16;
         int top = nested ? panel.rewardEditor.rewardEditorTop() + 70 : 47;
         int chooserWidth = nested ? 252 : panel.host.detailsWidth() - 32;

@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 
 /** Screen-owned interaction lifetime and the adapter for disposable Olympus buttons. */
 final class TheseusButtons {
@@ -62,10 +62,9 @@ final class TheseusButtons {
             return;
         }
         if (!Objects.equals(builtLayer, layer.get())) presses.retainControls(Set.of());
-        long window = client.getWindow().handle();
         presses.reconcile(input -> input.mouse()
-            ? GLFW.glfwGetMouseButton(window, input.code()) == GLFW.GLFW_PRESS
-            : InputConstants.isKeyDown(client.getWindow(), input.code()));
+            ? (SDLMouse.SDL_GetMouseState(null, null) & (1 << (input.code() - 1))) != 0
+            : InputConstants.isKeyDown(input.code()));
     }
 
     private final class HeldButton extends Button {

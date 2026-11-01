@@ -1,6 +1,6 @@
 # Theseus
 
-Theseus is a tree-style quest mod for Minecraft 26.1.2 on Fabric and NeoForge. It is an
+Theseus is a tree-style quest mod for Minecraft 26.3 on Fabric and NeoForge. It is an
 independent fork of Heracles. It is not affiliated with or supported by the
 original Heracles maintainers.
 
@@ -18,8 +18,8 @@ java -version
 
 The build produces both release jars:
 
-- NeoForge: `build/libs/theseus-neoforge-26.1.2-1.1.0.jar`
-- Fabric: `fabric/build/libs/theseus-fabric-26.1.2-1.1.0.jar`
+- NeoForge: `build/libs/theseus-neoforge-26.3-1.1.0.jar`
+- Fabric: `fabric/build/libs/theseus-fabric-26.3-1.1.0.jar`
 
 Install the jar for your loader along with Resourceful Lib. Fabric also requires
 Fabric API. Olympus is bundled in both jars; Resourceful Config, OPAC, JEI, and

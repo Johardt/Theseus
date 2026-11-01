@@ -1,5 +1,6 @@
 package me.johardt.theseus.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -22,7 +23,7 @@ class QuestMinimapPanelTest {
             settings,
             bounds.contentX() + 10,
             bounds.contentY() + 10,
-            0,
+            InputConstants.MOUSE_BUTTON_LEFT,
             true
         );
         QuestMinimapPanel.Result clicked = panel.mouseClicked(
@@ -30,7 +31,7 @@ class QuestMinimapPanelTest {
             settings,
             bounds.contentX() + 10,
             bounds.contentY() + 10,
-            0,
+            InputConstants.MOUSE_BUTTON_LEFT,
             false
         );
 
@@ -55,7 +56,7 @@ class QuestMinimapPanelTest {
             settings,
             initial.x() + 2,
             initial.y() + 3,
-            0,
+            InputConstants.MOUSE_BUTTON_LEFT,
             false
         );
 
@@ -84,7 +85,7 @@ class QuestMinimapPanelTest {
         QuestMinimapPanel panel = new QuestMinimapPanel();
         QuestMinimapPanel.Settings settings = settings(0.5, 0.5);
         QuestMinimap.MapBounds initial = panel.bounds(CANVAS, settings);
-        panel.mouseClicked(CANVAS, settings, initial.x() + 2, initial.y() + 3, 0, false);
+        panel.mouseClicked(CANVAS, settings, initial.x() + 2, initial.y() + 3, InputConstants.MOUSE_BUTTON_LEFT, false);
         panel.mouseDragged(CANVAS, settings, 212, 210);
 
         QuestMinimapPanel copy = panel.copyForRebuild();

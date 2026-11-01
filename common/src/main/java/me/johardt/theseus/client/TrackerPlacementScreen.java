@@ -236,7 +236,7 @@ public final class TrackerPlacementScreen extends Screen {
     }
 
     private void closeToParent() {
-        Minecraft.getInstance().setScreen(parent);
+        Minecraft.getInstance().gui.setScreen(parent);
     }
 
     private static String anchorKey(TheseusClientOptions.TrackerAnchor anchor) {

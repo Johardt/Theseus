@@ -10,7 +10,11 @@ public final class LocalQuestFileOpener {
     private final FileOpener opener;
 
     public LocalQuestFileOpener() {
-        this(path -> net.minecraft.util.Util.getPlatform().openFile(path.toFile()));
+        this(path -> {
+            if (!org.lwjgl.sdl.SDLMisc.SDL_OpenURL(path.toUri().toString())) {
+                throw new IllegalStateException("Failed to open quest file");
+            }
+        });
     }
 
     public LocalQuestFileOpener(FileOpener opener) {

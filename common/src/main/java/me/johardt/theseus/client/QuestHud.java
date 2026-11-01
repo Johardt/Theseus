@@ -43,7 +43,7 @@ final class QuestHud {
         Minecraft minecraft = Minecraft.getInstance();
         if (
             minecraft.player == null ||
-            minecraft.options.hideGui ||
+            minecraft.gui.hud.isHidden() ||
             snapshot == null
         ) return;
         var pinned = snapshot

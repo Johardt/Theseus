@@ -1,5 +1,6 @@
 package me.johardt.theseus.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -44,13 +45,28 @@ class QuestContextMenuTest {
     }
 
     @Test
+    void onlyLeftClickActivatesAnEntry() {
+        List<String> activated = new ArrayList<>();
+        QuestContextMenu menu = new QuestContextMenu(10, 10, 300, 200,
+            List.of(QuestContextMenu.Entry.item("Open", () -> activated.add("open"))), () -> {});
+        QuestContextMenu.Row row = menu.rows().getFirst();
+
+        assertEquals(QuestContextMenu.Result.CONSUMED,
+            menu.mouseClicked(15, row.y() + 1, InputConstants.MOUSE_BUTTON_RIGHT));
+        assertTrue(activated.isEmpty());
+        assertEquals(QuestContextMenu.Result.ACTIVATED,
+            menu.mouseClicked(15, row.y() + 1, InputConstants.MOUSE_BUTTON_LEFT));
+        assertEquals(List.of("open"), activated);
+    }
+
+    @Test
     void outsideClickDismissesAndConsumesTheClick() {
         QuestContextMenu menu = new QuestContextMenu(10, 10, 300, 200,
             List.of(QuestContextMenu.Entry.item("Open", () -> {})), () -> {});
 
-        assertEquals(QuestContextMenu.Result.DISMISSED, menu.mouseClicked(0, 0, 0));
+        assertEquals(QuestContextMenu.Result.DISMISSED, menu.mouseClicked(0, 0, InputConstants.MOUSE_BUTTON_LEFT));
         assertFalse(menu.isOpen());
-        assertEquals(QuestContextMenu.Result.IGNORED, menu.mouseClicked(15, 15, 0));
+        assertEquals(QuestContextMenu.Result.IGNORED, menu.mouseClicked(15, 15, InputConstants.MOUSE_BUTTON_LEFT));
         assertTrue(menu.bounds().contains(10, 10));
     }
 }

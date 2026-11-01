@@ -1,5 +1,6 @@
 package me.johardt.theseus.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import earth.terrarium.olympus.client.components.buttons.Button;
 import earth.terrarium.olympus.client.components.renderers.WidgetRenderers;
 import me.johardt.theseus.client.description.DescriptionDocument;
@@ -157,7 +158,7 @@ public final class QuestTutorialScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.input() == 0 && event.x() >= contentLeft && event.x() < contentLeft + contentWidth
+        if (event.input() == InputConstants.MOUSE_BUTTON_LEFT && event.x() >= contentLeft && event.x() < contentLeft + contentWidth
             && event.y() >= contentTop && event.y() < contentBottom) {
             for (QuestDescriptionRenderer.Interaction interaction : interactions) {
                 if (!interaction.contains(event.x(), event.y())) continue;
@@ -190,6 +191,6 @@ public final class QuestTutorialScreen extends Screen {
     }
 
     private void closeToParent() {
-        Minecraft.getInstance().setScreen(parent);
+        Minecraft.getInstance().gui.setScreen(parent);
     }
 }

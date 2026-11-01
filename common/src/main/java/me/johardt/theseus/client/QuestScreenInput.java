@@ -370,13 +370,13 @@ final class QuestScreenInput {
         if (!screen.modalHost.blocksInput() && screen.detailsOpen && recipeViewerClicked(event)) {
             return true;
         }
-        if (!screen.modalHost.blocksInput() && event.input() == 1
+        if (!screen.modalHost.blocksInput() && event.input() == InputConstants.MOUSE_BUTTON_RIGHT
             && screen.actions.openProgressCardContextMenu((int) Math.round(event.x()), (int) Math.round(event.y()))) {
             return true;
         }
         if (!screen.modalHost.blocksInput() && minimapClicked(event)) return true;
         if (!screen.modalHost.blocksInput()
-            && event.input() == 1
+            && event.input() == InputConstants.MOUSE_BUTTON_RIGHT
             && !screen.layout.detailsDockContains(event.x(), event.y())
             && screen.layout.graphCanvasBounds().contains(event.x(), event.y())) {
             screen.graphFocused = true;
@@ -399,7 +399,7 @@ final class QuestScreenInput {
             return true;
         }
         if (!screen.modalHost.blocksInput()
-            && event.input() == 0
+            && event.input() == InputConstants.MOUSE_BUTTON_LEFT
             && screen.sidebarOpen
             && event.x() < screen.layout.sidebarWidth()) {
             int row = screen.chapterListState.rowAt(event.y());
@@ -415,7 +415,7 @@ final class QuestScreenInput {
         }
         if (screen.modalHost.blocksInput()) return true;
         QuestSurfaceLayout.Layout surface = screen.layout.surfaceLayout();
-        if (event.input() == 0 && screen.detailsOpen && screen.layout.detailsDockContains(event.x(), event.y())) {
+        if (event.input() == InputConstants.MOUSE_BUTTON_LEFT && screen.detailsOpen && screen.layout.detailsDockContains(event.x(), event.y())) {
             String questId = screen.detailsPanel.lockQuestAt(screen.docks.contentX(event.x()), event.y());
             if (questId != null) {
                 screen.selectedQuestId = questId;
@@ -424,7 +424,7 @@ final class QuestScreenInput {
                 return true;
             }
         }
-        if (event.input() == 0 && screen.detailsOpen && screen.detailTab == DetailTab.OVERVIEW
+        if (event.input() == InputConstants.MOUSE_BUTTON_LEFT && screen.detailsOpen && screen.detailTab == DetailTab.OVERVIEW
             && screen.layout.detailsDockContains(event.x(), event.y())) {
             QuestDescriptionRenderer.Interaction interaction =
                 screen.detailsPanel.descriptionInteractionAt(screen.docks.contentX(event.x()), event.y());
@@ -435,7 +435,7 @@ final class QuestScreenInput {
                 return true;
             }
         }
-        if (event.input() == 0 && screen.detailsOpen && screen.detailTab == DetailTab.REWARDS
+        if (event.input() == InputConstants.MOUSE_BUTTON_LEFT && screen.detailsOpen && screen.detailTab == DetailTab.REWARDS
             && screen.layout.detailsDockContains(event.x(), event.y())) {
             QuestDetailsPanel.RewardChoiceTarget choice = screen.detailsPanel.rewardChoiceAt(screen.docks.contentX(event.x()), event.y());
             if (choice != null) {
@@ -458,7 +458,7 @@ final class QuestScreenInput {
             }
         }
         if (
-            event.input() == 0 &&
+            event.input() == InputConstants.MOUSE_BUTTON_LEFT &&
             event.x() > screen.layout.sidebarWidth() &&
             event.x() < screen.layout.canvasRight() &&
             event.y() >= screen.layout.graphCanvasTop()
@@ -535,10 +535,10 @@ final class QuestScreenInput {
 
     boolean recipeViewerClicked(MouseButtonEvent event) {
         if (!screen.layout.detailsDockContains(event.x(), event.y())) return false;
-        if (event.input() != 0 && event.input() != 1) return false;
+        if (event.input() != InputConstants.MOUSE_BUTTON_LEFT && event.input() != InputConstants.MOUSE_BUTTON_RIGHT) return false;
         ItemStack stack = screen.detailsPanel.recipeViewerItemAt(screen.docks.contentX(event.x()), event.y()).orElse(null);
         if (stack == null) return false;
-        return event.input() == 0
+        return event.input() == InputConstants.MOUSE_BUTTON_LEFT
             ? RecipeViewer.showRecipes(stack)
             : RecipeViewer.showUses(stack);
     }
@@ -560,7 +560,7 @@ final class QuestScreenInput {
     }
 
     boolean pickerClicked(MouseButtonEvent event) {
-        if (event.input() != 0) return true;
+        if (event.input() != InputConstants.MOUSE_BUTTON_LEFT) return true;
         int left = screen.renderer.pickerLeft();
         int top = screen.renderer.pickerTop();
         if (event.x() < left || event.x() >= left + 200 || event.y() < top || event.y() >= top + 176) {

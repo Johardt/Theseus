@@ -33,14 +33,14 @@ Also test startup without OPAC. Full behavior is in [shared quests](../docs/PART
 
 ## Requirements
 
-Use Java 25, Minecraft 26.1.2, and either NeoForge 26.1.2.104+ or Fabric Loader 0.19.3+
-with Fabric API for 26.1.2. Resourceful Lib
-4.0.1 or newer is required. The release jar includes Olympus. Use the same Theseus
+Use Java 25, Minecraft 26.3, and either NeoForge 26.3.0.95+ or Fabric Loader 0.20.1+
+with Fabric API for 26.3. Resourceful Lib
+6.0.1 or newer is required. The release jar includes Olympus. Use the same Theseus
 jar on the client and server.
 
 ## 1. Build and start a real packaged run
 
-Build the release artifact and use the non-sources JAR in a Minecraft 26.1.2
+Build the release artifact and use the non-sources JAR in a Minecraft 26.3
 instance using the matching loader (client and, for the dedicated-server pass below, server):
 
 ```sh
@@ -49,8 +49,8 @@ instance using the matching loader (client and, for the dedicated-server pass be
 
 The artifacts are:
 
-- NeoForge: `build/libs/theseus-neoforge-26.1.2-1.1.0.jar`
-- Fabric: `fabric/build/libs/theseus-fabric-26.1.2-1.1.0.jar`
+- NeoForge: `build/libs/theseus-neoforge-26.3-1.1.0.jar`
+- Fabric: `fabric/build/libs/theseus-fabric-26.3-1.1.0.jar`
 
 Repeat this smoke test with each loader. Copy the matching JAR and Resourceful Lib into the instance's `mods/` directory,
 launch the instance, create a test world, and continue with the steps below. In a

@@ -1,5 +1,6 @@
 package me.johardt.theseus.client.compat.recipe.rei;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.Lifecycle;
 import me.johardt.theseus.Theseus;
@@ -65,7 +66,7 @@ public final class TheseusFavoriteEntry extends FavoriteEntry {
 
     @Override
     public boolean doAction(MouseButtonEvent event) {
-        if (event.input() != 0) return false;
+        if (event.input() != InputConstants.MOUSE_BUTTON_LEFT) return false;
         Minecraft.getInstance().getSoundManager().play(
             SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)
         );

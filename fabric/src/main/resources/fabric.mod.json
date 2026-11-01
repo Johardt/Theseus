@@ -21,7 +21,7 @@
     "minecraft": "${minecraftVersion}",
     "java": ">=25",
     "fabric-api": ">=${fabricApiVersion}",
-    "resourcefullib": ">=4.0.1"
+    "resourcefullib": ">=${resourcefulLibVersion}"
   },
-  "suggests": { "resourcefulconfig": ">=4.0.1", "openpartiesandclaims": ">=0.31.6", "roughlyenoughitems": "*", "jei": "*" }
+  "suggests": { "resourcefulconfig": ">=${resourcefulConfigVersion}", "openpartiesandclaims": ">=${openPartiesAndClaimsVersion}", "roughlyenoughitems": ">=${reiVersion}", "jei": ">=${jeiVersion}" }
 }
