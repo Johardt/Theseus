@@ -9,6 +9,7 @@ import me.johardt.theseus.platform.Platform;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -30,9 +31,9 @@ public final class TheseusClient {
         InputConstants.KEY_J,
         CATEGORY
     );
-    private static final SoundEvent QUEST_COMPLETE_SOUND = SoundEvent.createVariableRangeEvent(
+    private static final Holder<SoundEvent> QUEST_COMPLETE_SOUND = Holder.direct(SoundEvent.createVariableRangeEvent(
         Identifier.fromNamespaceAndPath(Theseus.MOD_ID, "quest_complete")
-    );
+    ));
     private static QuestClientSnapshot snapshots = new QuestClientSnapshot();
     private static boolean trackerCollapsed;
     private static QuestScreen disconnectedEditor;
@@ -89,7 +90,7 @@ public final class TheseusClient {
             payload -> {
                 if (payload.kind().equals("complete")) {
                     Minecraft.getInstance().getSoundManager().play(
-                        SimpleSoundInstance.forUI(QUEST_COMPLETE_SOUND, 1.0F)
+                        SimpleSoundInstance.forUI(QUEST_COMPLETE_SOUND)
                     );
                 }
                 var id = switch (payload.kind()) {

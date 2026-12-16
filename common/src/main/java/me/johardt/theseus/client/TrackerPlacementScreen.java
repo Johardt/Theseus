@@ -13,7 +13,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 
 /** Small editor for the pinned tracker anchor with a live preview. */
 public final class TrackerPlacementScreen extends Screen {
@@ -125,12 +125,7 @@ public final class TrackerPlacementScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(
-        GuiGraphicsExtractor graphics,
-        int mouseX,
-        int mouseY,
-        float partialTick
-    ) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         graphics.fill(0, 0, width, height, 0xF015171C);
         graphics.fill(gridLeft - 4, panelTop, gridLeft + panelWidth + 4, panelBottom, 0xE820242B);
         graphics.outline(gridLeft - 4, panelTop, panelWidth + 8, panelBottom - panelTop,
@@ -138,12 +133,7 @@ public final class TrackerPlacementScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(
-        GuiGraphicsExtractor graphics,
-        int mouseX,
-        int mouseY,
-        float partialTick
-    ) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         buttons.reconcile();
         int textLeft = gridLeft + PANEL_PADDING;
         graphics.text(font, getTitle(), textLeft, panelTop + 7, ClientThemeLoader.active().modals().title(), true);
@@ -163,8 +153,8 @@ public final class TrackerPlacementScreen extends Screen {
             selected
         );
         if (preview.width() > 0 && preview.height() > 0) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HEADER, preview.x(), preview.y(), preview.width(), Math.min(10, preview.height()));
-            if (preview.height() > 10) graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BODY, preview.x(), preview.y() + 10, preview.width(), preview.height() - 10);
+            graphics.blitSprite(GuiPipeline.TEXTURED, HEADER, preview.x(), preview.y(), preview.width(), Math.min(10, preview.height()));
+            if (preview.height() > 10) graphics.blitSprite(GuiPipeline.TEXTURED, BODY, preview.x(), preview.y() + 10, preview.width(), preview.height() - 10);
             graphics.text(font, Component.translatable("hud.theseus.pinned_quests.title"), preview.x() + 6, preview.y() + 2, ClientThemeLoader.active().tracker().title(), true);
             int questY = preview.y() + 13;
             graphics.text(
@@ -212,7 +202,7 @@ public final class TrackerPlacementScreen extends Screen {
                 false
             );
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override

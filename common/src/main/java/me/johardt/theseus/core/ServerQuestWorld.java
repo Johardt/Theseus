@@ -6,7 +6,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
-import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -51,7 +51,7 @@ public final class ServerQuestWorld implements QuestWorld {
 
     @Override
     public boolean canEdit(ServerPlayer player) {
-        return Commands.LEVEL_GAMEMASTERS.check(player.permissions());
+        return player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
     }
 
     @Override
@@ -200,7 +200,7 @@ public final class ServerQuestWorld implements QuestWorld {
                 player.level().structureManager().getStructureWithPieceAt(
                     player.blockPosition(),
                     net.minecraft.core.HolderSet.direct(holder)
-                ).isValid()
+                ) != null
             ) {
                 String id = holder.unwrapKey().orElseThrow().identifier().toString();
                 structures.add(new TaskEngine.Signal.RegistryEntry(

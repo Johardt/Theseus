@@ -166,7 +166,7 @@ public final class MarkdownEditBox extends AbstractTextAreaWidget {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         String value = field.value();
         int cursor = field.cursor();
         boolean showCursor = isFocused() && TextCursorUtils.isCursorVisible(System.currentTimeMillis() - focusedTime);

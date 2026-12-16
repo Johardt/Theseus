@@ -33,7 +33,7 @@ final class QuestDockPresentation {
         boolean outgoing;
 
         void rememberVisibility(GuiEventListener listener) {
-            if (listener instanceof AbstractWidget widget) visibility.put(widget, widget.visible);
+            if (listener instanceof AbstractWidget widget) visibility.put(widget, widget.isVisible());
             if (listener instanceof ContainerEventHandler parent) parent.children().forEach(this::rememberVisibility);
         }
 
@@ -186,9 +186,9 @@ final class QuestDockPresentation {
         }
         for (var entry : group.visibility.entrySet()) {
             AbstractWidget widget = entry.getKey();
-            widget.visible = entry.getValue() && widget.getX() < bounds.clipRight()
-                && widget.getX() + widget.getWidth() > bounds.clipLeft();
-            if (!widget.visible) {
+            widget.setVisible(entry.getValue() && widget.getX() < bounds.clipRight()
+                && widget.getX() + widget.getWidth() > bounds.clipLeft());
+            if (!widget.isVisible()) {
                 widget.setFocused(false);
                 if (screen.screenFocused() == widget) screen.setScreenFocused(null);
             }
@@ -215,23 +215,26 @@ final class QuestDockPresentation {
         return group != null && group.widgets.stream().anyMatch(placed -> placed.widget() == widget);
     }
 
-    void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        renderGroup(graphics, leftGroup, true, mouseX, mouseY, partialTick);
-        renderGroup(graphics, rightGroup, false, mouseX, mouseY, partialTick);
+    void render(GuiGraphicsExtractor graphics) {
+        renderGroup(graphics, leftGroup, true);
+        renderGroup(graphics, rightGroup, false);
     }
 
-    private void renderGroup(GuiGraphicsExtractor graphics, Group group, boolean sidebar,
-                             int mouseX, int mouseY, float partialTick) {
+    private void renderGroup(GuiGraphicsExtractor graphics, Group group, boolean sidebar) {
         if (group == null || group.visual == null) return;
         Bounds bounds = bounds(group, sidebar);
         int offset = bounds.offset();
         int clipLeft = bounds.clipLeft();
         int clipRight = bounds.clipRight();
         graphics.enableScissor(clipLeft, 0, clipRight, screen.guiHeight());
-        int pointerX = group.outgoing || screen.modalHost.blocksInput() ? Integer.MIN_VALUE / 2 : mouseX;
-        for (PlacedWidget placed : group.widgets) {
-            placed.widget().extractRenderState(graphics, pointerX, mouseY, partialTick);
+        boolean hidePointer = group.outgoing || screen.modalHost.blocksInput();
+        if (hidePointer) {
+            graphics.extractWithoutMouse(() -> extractWidgets(graphics, group));
+        } else {
+            extractWidgets(graphics, group);
         }
+        int pointerX = hidePointer ? Integer.MIN_VALUE / 2 : graphics.mouseX();
+        int mouseY = graphics.mouseY();
         graphics.pose().pushMatrix();
         graphics.pose().translate(offset, 0);
         QuestScreen source = group.outgoing || screen.modalHost.blocksInput() ? group.visual : screen;
@@ -244,6 +247,12 @@ final class QuestDockPresentation {
         }
         graphics.pose().popMatrix();
         graphics.disableScissor();
+    }
+
+    private static void extractWidgets(GuiGraphicsExtractor graphics, Group group) {
+        for (PlacedWidget placed : group.widgets) {
+            placed.widget().extractRenderState(graphics);
+        }
     }
 
     void clear() {

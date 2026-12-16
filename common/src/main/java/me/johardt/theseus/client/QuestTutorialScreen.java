@@ -90,12 +90,7 @@ public final class QuestTutorialScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(
-        GuiGraphicsExtractor graphics,
-        int mouseX,
-        int mouseY,
-        float partialTick
-    ) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         var theme = ClientThemeLoader.active();
         graphics.fill(0, 0, width, height, 0xF015171C);
         graphics.fill(contentLeft - 8, 20, contentLeft + contentWidth + 8, contentBottom + 4,
@@ -105,12 +100,7 @@ public final class QuestTutorialScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(
-        GuiGraphicsExtractor graphics,
-        int mouseX,
-        int mouseY,
-        float partialTick
-    ) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         buttons.reconcile();
         graphics.text(font, getTitle(), contentLeft, 8, ClientThemeLoader.active().modals().title(), true);
         graphics.enableScissor(contentLeft, contentTop, contentLeft + contentWidth, contentBottom);
@@ -127,7 +117,7 @@ public final class QuestTutorialScreen extends Screen {
         interactions = result.interactions();
         graphics.disableScissor();
         drawScrollbar(graphics);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     private void drawScrollbar(GuiGraphicsExtractor graphics) {

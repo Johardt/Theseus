@@ -1,7 +1,8 @@
 # Shared quest progress and rewards
 
-Install Open Parties and Claims 0.33.0 or newer for Minecraft 26.3 on the
-server to integrate its built-in parties. Theseus clients do not need OPAC.
+Party sharing requires a compatible Open Parties and Claims release on the
+server. Minecraft 26.4 support is pending an OPAC release. Theseus clients do
+not need OPAC.
 Theseus does not manage invitations, membership, ranks, or claims. External
 OPAC party providers such as FTB Teams and Argonauts are not supported.
 
@@ -125,8 +126,8 @@ cannot identify former members who left before their membership was recorded.
 
 ## Development and reference
 
-`./gradlew runClient -Popac` and `./gradlew runServer -Popac` include the pinned
-OPAC dependency. It is not bundled in Theseus. The live multiplayer checklist
+On the 26.3 branch, `./gradlew runClient -Popac` and `./gradlew runServer -Popac`
+include the pinned OPAC dependency. The live multiplayer checklist
 is in [the smoke-test kit](../smoke-test/README.md).
 
 The original Individual Progress meaning was verified in

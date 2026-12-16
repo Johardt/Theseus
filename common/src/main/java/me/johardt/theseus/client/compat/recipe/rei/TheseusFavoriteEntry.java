@@ -15,7 +15,7 @@ import me.shedaniel.rei.api.client.gui.widgets.TooltipContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -41,7 +41,7 @@ public final class TheseusFavoriteEntry extends FavoriteEntry {
             @Override
             public void render(GuiGraphics graphics, Rectangle bounds, int mouseX, int mouseY, float delta) {
                 graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     TEXTURE,
                     bounds.getCenterX() - 8,
                     bounds.getCenterY() - 8,
@@ -68,7 +68,7 @@ public final class TheseusFavoriteEntry extends FavoriteEntry {
     public boolean doAction(MouseButtonEvent event) {
         if (event.input() != InputConstants.MOUSE_BUTTON_LEFT) return false;
         Minecraft.getInstance().getSoundManager().play(
-            SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)
+            SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK)
         );
         TheseusClient.openQuestScreen();
         return true;

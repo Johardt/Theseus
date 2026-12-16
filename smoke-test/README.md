@@ -2,8 +2,9 @@
 
 ## OPAC shared progress pass
 
-Use `./gradlew runServer -Popac` with three players in a disposable OPAC party.
-Also test startup without OPAC. Full behavior is in [shared quests](../docs/PARTY-REWARDS.md).
+Run this pass on the 26.3 branch with `./gradlew runServer -Popac` and three
+players in a disposable OPAC party. The 26.4 build can be tested without OPAC
+until a compatible release is available. See [shared quests](../docs/PARTY-REWARDS.md).
 
 1. Create shared quests with Individual Progress Off and one individual quest
    with it On. Confirm Reward audience is absent. Without server OPAC,
@@ -33,14 +34,14 @@ Also test startup without OPAC. Full behavior is in [shared quests](../docs/PART
 
 ## Requirements
 
-Use Java 25, Minecraft 26.3, and either NeoForge 26.3.0.95+ or Fabric Loader 0.20.1+
-with Fabric API for 26.3. Resourceful Lib
-6.0.1 or newer is required. The release jar includes Olympus. Use the same Theseus
+Use Java 25, Minecraft 26.4, and either NeoForge 26.4.0.34-beta or Fabric Loader 0.20.1+
+with Fabric API for 26.4. Resourceful Lib
+7.0.0 or newer is required. The release jar includes Olympus. Use the same Theseus
 jar on the client and server.
 
 ## 1. Build and start a real packaged run
 
-Build the release artifact and use the non-sources JAR in a Minecraft 26.3
+Build the release artifact and use the non-sources JAR in a Minecraft 26.4
 instance using the matching loader (client and, for the dedicated-server pass below, server):
 
 ```sh
@@ -49,8 +50,8 @@ instance using the matching loader (client and, for the dedicated-server pass be
 
 The artifacts are:
 
-- NeoForge: `build/libs/theseus-neoforge-26.3-1.1.0.jar`
-- Fabric: `fabric/build/libs/theseus-fabric-26.3-1.1.0.jar`
+- NeoForge: `build/libs/theseus-neoforge-26.4-1.1.0.jar`
+- Fabric: `fabric/build/libs/theseus-fabric-26.4-1.1.0.jar`
 
 Repeat this smoke test with each loader. Copy the matching JAR and Resourceful Lib into the instance's `mods/` directory,
 launch the instance, create a test world, and continue with the steps below. In a

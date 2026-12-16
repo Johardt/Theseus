@@ -117,8 +117,8 @@ final class TheseusButtons {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-            super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+            super.extractWidgetRenderState(graphics);
             if (presses.isPressed(control)) {
                 // Darken existing art, including custom textureless controls. No pressed asset.
                 // A new stratum places the shade above deferred text/items as well as sprites.

@@ -386,7 +386,7 @@ final class QuestAuthoringPanelDock {
             }
 
             @Override
-            protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+            protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
                 graphics.fill(getX(), getY(), getRight(), getBottom(), 0x6649515E);
             }
         };

@@ -5,10 +5,14 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import java.util.function.Supplier;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 public final class QuestCommands {
+    static final PermissionCheck GAMEMASTER = new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER);
+
     private QuestCommands() {}
 
     public static void register(
@@ -32,13 +36,13 @@ public final class QuestCommands {
                     .then(Commands.argument("task", StringArgumentType.string())
                         .executes(context -> submit(context.getSource(), StringArgumentType.getString(context, "quest"), StringArgumentType.getString(context, "task"), runtime.get())))))
             .then(Commands.literal("reset")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(GAMEMASTER))
                 .executes(context -> reset(context.getSource(), runtime.get())))
             .then(Commands.literal("reload")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(GAMEMASTER))
                 .executes(context -> reload(context.getSource(), runtime.get())))
             .then(Commands.literal("validate")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(GAMEMASTER))
                 .executes(context -> validate(context.getSource(), runtime.get())))
         );
     }

@@ -15,7 +15,7 @@ final class PartyRewardCommands {
     private PartyRewardCommands() {}
 
     static LiteralArgumentBuilder<CommandSourceStack> create(Supplier<QuestRuntime> runtime) {
-        var root = Commands.literal("rewards").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+        var root = Commands.literal("rewards").requires(Commands.hasPermission(QuestCommands.GAMEMASTER));
         for (String operation : new String[] {"inspect", "repair", "reset", "acknowledge"}) {
             var quest = Commands.argument("quest", StringArgumentType.string());
             if (operation.equals("inspect") || operation.equals("repair")) {

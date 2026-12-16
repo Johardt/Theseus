@@ -34,7 +34,7 @@ public final class TheseusFabricClient implements ClientModInitializer {
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> TheseusClient.clientLoggedIn(handler.getConnection()));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> TheseusClient.clientLoggedOut(handler.getConnection()));
         HudElementRegistry.attachElementAfter(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(Theseus.MOD_ID, "quest_tracker"),
-            (graphics, delta) -> TheseusClient.renderHud(graphics));
+            TheseusClient::renderHud);
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(ClientThemeLoader.LISTENER_ID, ClientThemeLoader.INSTANCE);
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(QuestTutorialContentLoader.LISTENER_ID, QuestTutorialContentLoader.INSTANCE);
         UseItemCallback.EVENT.register((player, level, hand) -> {

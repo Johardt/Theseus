@@ -435,7 +435,7 @@ final class QuestScreenLayout {
 
     private WidgetRenderer<Button> chapterButtonRenderer(String chapter, boolean selected, boolean addAction) {
         return (graphics, context, partialTick) -> {
-            if (context.getWidget().isHoveredOrFocused()) {
+            if (context.getWidget().isHovered() || context.getWidget().isFocused()) {
                 graphics.fill(
                     context.getX(),
                     context.getY(),

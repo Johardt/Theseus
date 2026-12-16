@@ -4,20 +4,18 @@
 
 | Part | Supported target | Notes |
 | --- | --- | --- |
-| Minecraft | 26.3 | The mod metadata accepts this version only. |
-| Loader | NeoForge 26.3.0.95+ or Fabric Loader 0.20.1+ | Use the jar for your loader; Fabric requires Fabric API for 26.3. |
-| Fabric API | 0.164.0+26.3 or newer for 26.3 | Required with the Fabric jar. |
+| Minecraft | 26.4 | The mod metadata accepts this version only. |
+| Loader | NeoForge 26.4.0.34-beta or Fabric Loader 0.20.1+ | Use the jar for your loader; Fabric requires Fabric API for 26.4. |
+| Fabric API | 0.169.4+26.4 or newer for 26.4 | Required with the Fabric jar. |
 | Java | 25 | Use Java 25 for Gradle and the game. |
-| Resourceful Lib | 6.0.1 or newer | Required on the client and server. The build uses 6.0.1. |
-| Olympus | 1.9.8 or newer | Required on the client and included in the release jar. The build uses 1.9.8. |
-| Resourceful Config | 6.0.2 or newer | Optional client config screen. |
-| JEI | 31.16.0.89 or newer | Optional client integration. The build uses 31.16.0.89. |
-| REI | 26.3.824 or newer | Optional client integration. The build uses 26.3.824. |
-| Forge Config API Port | 26.3.1 | Fabric OPAC dependency; overrides its outdated 26.2 dependency in development runs. |
-| Open Parties and Claims | 0.33.0 or newer for 26.3 | Optional server integration for its built-in parties; not required on Theseus clients. |
+| Resourceful Lib | 7.0.0 or newer | Required on the client and server. The build uses 7.0.0. |
+| Olympus | 1.10.0 or newer | Required on the client and included in the release jar. The build uses 1.10.0. |
+| Resourceful Config | 7.0.0 or newer | Optional client config screen. |
+| JEI | 32.5.0.10 or newer | Optional client integration. The build uses 32.5.0.10. |
+| REI and Open Parties and Claims | Pending | The integration code compiles against the 26.3 APIs. Runtime support awaits 26.4 releases. |
 
-The release files are `theseus-neoforge-26.3-1.1.0.jar` and
-`theseus-fabric-26.3-1.1.0.jar`. Install the jar for your loader. Do not install
+The release files are `theseus-neoforge-26.4-1.1.0.jar` and
+`theseus-fabric-26.4-1.1.0.jar`. Install the jar for your loader. Do not install
 the separate `-sources.jar` files as mods.
 
 ## Quest data compatibility
@@ -34,7 +32,7 @@ Unknown runtime task or reward types need a Theseus add-on handler.
 ## Intentional changes in this fork
 
 - The mod ID and artifact name use `theseus`.
-- This release targets Minecraft 26.3 on Fabric and NeoForge and uses Java 25.
+- This release targets Minecraft 26.4 on Fabric and NeoForge and uses Java 25.
 - The quest screen is part of Theseus. Hermes is not required.
 - Quest definitions live under `config/theseus/quests`. Player progress lives
   in the Minecraft world's `data/theseus_progress.json` file.

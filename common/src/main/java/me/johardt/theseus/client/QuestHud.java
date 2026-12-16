@@ -8,7 +8,7 @@ import me.johardt.theseus.core.QuestDefinition;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.SystemToast;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -90,7 +90,7 @@ final class QuestHud {
         int height = bounds.height();
         graphics.enableScissor(bounds.x(), bounds.y(), bounds.maxX(), bounds.maxY());
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             TRACKER_HEADER,
             x,
             top,
@@ -98,7 +98,7 @@ final class QuestHud {
             Math.min(TRACKER_HEADER_HEIGHT, height)
         );
         if (height > TRACKER_HEADER_HEIGHT) graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             TRACKER_BODY,
             x,
             top + TRACKER_HEADER_HEIGHT,

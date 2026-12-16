@@ -1,7 +1,7 @@
 plugins {
     `java-library`
     `maven-publish`
-    id("net.neoforged.moddev") version "2.0.148"
+    id("net.neoforged.moddev") version "2.0.150"
     idea
 }
 
@@ -39,10 +39,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly("xaero.pac:open-parties-and-claims-neoforge-${property("minecraftVersion")}:${property("openPartiesAndClaimsVersion")}")
-    if (providers.gradleProperty("opac").isPresent) {
-        runtimeOnly("xaero.pac:open-parties-and-claims-neoforge-${property("minecraftVersion")}:${property("openPartiesAndClaimsVersion")}")
-    }
+    // OPAC and REI compile against the 26.3 APIs until 26.4 builds are available.
+    compileOnly("xaero.pac:open-parties-and-claims-neoforge-26.3:${property("openPartiesAndClaimsVersion")}")
     implementation("com.teamresourceful.resourcefullib:resourcefullib-neoforge-${property("minecraftVersion")}:${property("resourcefulLibVersion")}")
     compileOnly("com.teamresourceful.resourcefulconfig:resourcefulconfig-neoforge-${property("minecraftVersion")}:${property("resourcefulConfigVersion")}")
     runtimeOnly("com.teamresourceful.resourcefulconfig:resourcefulconfig-neoforge-${property("minecraftVersion")}:${property("resourcefulConfigVersion")}")
@@ -53,18 +51,14 @@ dependencies {
     compileOnly("me.shedaniel:RoughlyEnoughItems-neoforge:${property("reiVersion")}")
     compileOnly("dev.architectury:architectury-neoforge:${property("architecturyVersion")}")
 
-    when (providers.gradleProperty("recipeViewer").orNull?.lowercase()) {
-        "rei" -> {
-            runtimeOnly("me.shedaniel:RoughlyEnoughItems-neoforge:${property("reiVersion")}")
-            runtimeOnly("dev.architectury:architectury-neoforge:${property("architecturyVersion")}")
-        }
-        "jei" -> runtimeOnly("mezz.jei:jei-${property("minecraftVersion")}-neoforge:${property("jeiVersion")}")
+    if (providers.gradleProperty("recipeViewer").orNull.equals("jei", ignoreCase = true)) {
+        runtimeOnly("mezz.jei:jei-${property("minecraftVersion")}-neoforge:${property("jeiVersion")}")
     }
 
     testImplementation(platform("org.junit:junit-bom:6.0.1"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("com.google.code.gson:gson:2.13.2")
-    testRuntimeOnly("xaero.pac:open-parties-and-claims-neoforge-${property("minecraftVersion")}:${property("openPartiesAndClaimsVersion")}")
+    testRuntimeOnly("xaero.pac:open-parties-and-claims-neoforge-26.3:${property("openPartiesAndClaimsVersion")}")
     testCompileOnly(files(sourceSets.main.get().compileClasspath))
     testRuntimeOnly(files(sourceSets.main.get().runtimeClasspath))
     testRuntimeOnly(files(layout.buildDirectory.file(

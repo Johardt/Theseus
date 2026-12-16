@@ -2,7 +2,7 @@ package me.johardt.theseus.client;
 import java.util.List;
 import me.johardt.theseus.core.QuestDefinition;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import static me.johardt.theseus.client.QuestDetailsPanel.*;
@@ -83,9 +83,9 @@ final class QuestDetailsContent {
         Identifier left = completed ? HEADING_COMPLETED_LEFT : HEADING_IN_PROGRESS_LEFT;
         Identifier right = completed ? HEADING_COMPLETED_RIGHT : HEADING_IN_PROGRESS_RIGHT;
         int titleWidth = panel.font.width(title) + 14;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, left, x, y + 1, titleWidth, 13);
+        graphics.blitSprite(GuiPipeline.TEXTURED, left, x, y + 1, titleWidth, 13);
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             right,
             x + titleWidth,
             y + 1,
@@ -260,7 +260,7 @@ final class QuestDetailsContent {
     ) {
         double clamped = Math.max(0, Math.min(1, progress));
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             clamped >= 1 ? PROGRESS_COMPLETE : PROGRESS_ACTIVE,
             x,
             y,
@@ -269,7 +269,7 @@ final class QuestDetailsContent {
         );
         int fill = (int) Math.round(width * clamped);
         if (fill > 0 && clamped < 1) graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             PROGRESS_FILL,
             x,
             y,

@@ -14,7 +14,7 @@ import me.johardt.theseus.client.description.DescriptionParser;
 import me.johardt.theseus.client.description.QuestDescriptionRenderer;
 import me.johardt.theseus.client.theme.ClientThemeLoader;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -64,12 +64,9 @@ final class QuestScreenRenderer {
         this.screen = screen;
     }
 
-    void extractRenderState(
-        GuiGraphicsExtractor graphics,
-        int mouseX,
-        int mouseY,
-        float partialTick
-    ) {
+    void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         screen.authoringPanel.setViewport(screen.guiFont(), screen.guiWidth(), screen.guiHeight());
         ChapterDisplay chapterDisplay = screen.chapterDisplays.get(screen.group);
         if (chapterDisplay != null && !chapterDisplay.background().isBlank()) {
@@ -94,7 +91,7 @@ final class QuestScreenRenderer {
                 );
                 try {
                     graphics.blit(
-                        RenderPipelines.GUI_TEXTURED,
+                        GuiPipeline.TEXTURED,
                         texture,
                         imageX,
                         imageY,
@@ -163,7 +160,7 @@ final class QuestScreenRenderer {
             || (activeOverlay == QuestModalHost.Modal.DISCARD_CONFIRMATION && screen.modalHost.contains(QuestModalHost.Modal.REWARD_EDITOR));
         boolean modalVisible = screen.modalHost.rendersOverlay();
         if (modalVisible) {
-            screen.docks.render(graphics, mouseX, mouseY, partialTick);
+            screen.docks.render(graphics);
             drawBaseForeground(graphics, mouseX, mouseY);
             if (diagnosticsModal) {
                 screen.imports.drawDiagnosticsModal(graphics);
@@ -190,7 +187,7 @@ final class QuestScreenRenderer {
                 if (activeOverlay == QuestModalHost.Modal.PASTE_ID_PROMPT) drawPasteIdPrompt(graphics);
                 if (activeOverlay == QuestModalHost.Modal.PICKER) drawPickerPanel(graphics);
             }
-            screen.parentExtractRenderState(graphics, mouseX, mouseY, partialTick);
+            screen.parentExtractRenderState(graphics);
             // An overlay may own the widget tree but leave its parent editor's
             // state populated. Never redraw that parent's manual foreground.
             if (screen.picker == Picker.NONE && !rawInspectorModal && !diagnosticsModal && !importModal) {
@@ -204,8 +201,8 @@ final class QuestScreenRenderer {
             }
             return;
         }
-        screen.extractNonDockWidgets(graphics, mouseX, mouseY, partialTick);
-        screen.docks.render(graphics, mouseX, mouseY, partialTick);
+        screen.extractNonDockWidgets(graphics);
+        screen.docks.render(graphics);
         drawBaseForeground(graphics, mouseX, mouseY);
     }
 
@@ -224,7 +221,7 @@ final class QuestScreenRenderer {
             (float) background.height() / node.textureFrameHeight()
         );
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             texture,
             0,
             0,
@@ -322,7 +319,7 @@ final class QuestScreenRenderer {
                 );
                 if (tileWidth <= 0) continue;
                 graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     DEPENDENCY_ARROW,
                     (int) markerPixel,
                     -2,
@@ -785,7 +782,7 @@ final class QuestScreenRenderer {
             graphics.fill(x, y, x + 40, y + 38, hovered ? 0xFF59616E : 0xFF343A44);
             QuestBackground background = questBackground(texture.toString());
             graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 texture,
                 x + (40 - background.width()) / 2,
                 y + (34 - background.height()) / 2,

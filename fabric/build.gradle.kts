@@ -1,6 +1,6 @@
 plugins {
     `java-library`
-    id("net.fabricmc.fabric-loom") version "1.19.3"
+    id("net.fabricmc.fabric-loom") version "1.20.2"
 }
 
 version = rootProject.property("modVersion") as String
@@ -16,9 +16,6 @@ sourceSets.main {
 }
 repositories {
     mavenCentral()
-    maven("https://raw.githubusercontent.com/Fuzss/modresources/main/maven/") {
-        content { includeGroup("fuzs.forgeconfigapiport") }
-    }
     maven("https://maven.teamresourceful.com/repository/maven-public/")
     maven("https://maven.blamejared.com")
     maven("https://maven.shedaniel.me")
@@ -26,11 +23,6 @@ repositories {
     maven("https://chocolateminecraft.com/maven") { content { includeGroup("xaero.pac") } }
 }
 dependencies {
-    constraints {
-        implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${property("forgeConfigApiPortVersion")}") {
-            because("OPAC 0.33.0 still declares the Minecraft 26.2 Forge Config API Port")
-        }
-    }
     minecraft("com.mojang:minecraft:${property("minecraftVersion")}")
     implementation("net.fabricmc:fabric-loader:${property("fabricLoaderVersion")}")
     implementation("net.fabricmc.fabric-api:fabric-api:${property("fabricApiVersion")}")
@@ -39,20 +31,16 @@ dependencies {
     runtimeOnly("com.teamresourceful.resourcefulconfig:resourcefulconfig-fabric-${property("minecraftVersion")}:${property("resourcefulConfigVersion")}")
     implementation("earth.terrarium.olympus:olympus-fabric-${property("minecraftVersion")}:${property("olympusVersion")}")
     include("earth.terrarium.olympus:olympus-fabric-${property("minecraftVersion")}:${property("olympusVersion")}")
-    compileOnly("xaero.pac:open-parties-and-claims-fabric-${property("minecraftVersion")}:${property("openPartiesAndClaimsVersion")}")
+    // OPAC and REI compile against the 26.3 APIs until 26.4 builds are available.
+    compileOnly("xaero.pac:open-parties-and-claims-fabric-26.3:${property("openPartiesAndClaimsVersion")}") {
+        exclude(group = "fuzs.forgeconfigapiport")
+    }
     compileOnly("mezz.jei:jei-${property("minecraftVersion")}-common-api:${property("jeiVersion")}")
     compileOnly("me.shedaniel.cloth:basic-math:0.6.1")
     compileOnly("me.shedaniel:RoughlyEnoughItems-fabric:${property("reiVersion")}")
     compileOnly("dev.architectury:architectury-fabric:${property("architecturyVersion")}")
-    if (providers.gradleProperty("opac").isPresent) {
-        runtimeOnly("xaero.pac:open-parties-and-claims-fabric-${property("minecraftVersion")}:${property("openPartiesAndClaimsVersion")}")
-    }
-    when (providers.gradleProperty("recipeViewer").orNull?.lowercase()) {
-        "rei" -> {
-            runtimeOnly("me.shedaniel:RoughlyEnoughItems-fabric:${property("reiVersion")}")
-            runtimeOnly("dev.architectury:architectury-fabric:${property("architecturyVersion")}")
-        }
-        "jei" -> runtimeOnly("mezz.jei:jei-${property("minecraftVersion")}-fabric:${property("jeiVersion")}")
+    if (providers.gradleProperty("recipeViewer").orNull.equals("jei", ignoreCase = true)) {
+        runtimeOnly("mezz.jei:jei-${property("minecraftVersion")}-fabric:${property("jeiVersion")}")
     }
 }
 tasks.processResources {

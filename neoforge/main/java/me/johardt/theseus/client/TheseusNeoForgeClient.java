@@ -9,7 +9,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -53,8 +53,8 @@ public final class TheseusNeoForgeClient {
         });
     }
 
-    private void hud(RegisterGuiLayersEvent event) {
-        event.registerAbove(VanillaGuiLayers.CHAT, Identifier.fromNamespaceAndPath(Theseus.MOD_ID, "quest_tracker"),
-            (graphics, delta) -> TheseusClient.renderHud(graphics));
+    private void hud(RegisterHudLayersEvent event) {
+        event.registerAbove(VanillaHudLayers.CHAT, Identifier.fromNamespaceAndPath(Theseus.MOD_ID, "quest_tracker"),
+            TheseusClient::renderHud);
     }
 }

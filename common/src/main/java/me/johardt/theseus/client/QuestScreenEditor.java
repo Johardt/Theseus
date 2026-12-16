@@ -13,7 +13,7 @@ import me.johardt.theseus.core.RegistryValidation;
 import me.johardt.theseus.core.QuestNetwork;
 import me.johardt.theseus.client.description.DescriptionDocument;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Registry;
@@ -352,7 +352,7 @@ final class QuestScreenEditor {
 
     static boolean canEdit() {
         return Minecraft.getInstance().player != null &&
-            Commands.LEVEL_GAMEMASTERS.check(Minecraft.getInstance().player.permissions());
+            Minecraft.getInstance().player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
     }
 
     static Component editorText(String translationKey) {

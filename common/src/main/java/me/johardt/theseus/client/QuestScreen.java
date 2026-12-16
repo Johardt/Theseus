@@ -176,7 +176,7 @@ public final class QuestScreen extends Screen {
     boolean parentMouseReleased(MouseButtonEvent event) { return super.mouseReleased(event); }
     boolean parentMouseDragged(MouseButtonEvent event, double dragX, double dragY) { return super.mouseDragged(event, dragX, dragY); }
     boolean parentMouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) { return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY); }
-    void parentExtractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) { super.extractRenderState(graphics, mouseX, mouseY, partialTick); }
+    void parentExtractRenderState(GuiGraphicsExtractor graphics) { super.extractRenderState(graphics); }
     void closeScreen() { super.onClose(); }
     void performDefaultClickEvent(net.minecraft.network.chat.ClickEvent clickEvent, Minecraft client, QuestScreen listener) { defaultHandleClickEvent(clickEvent, client, listener); }
 
@@ -353,10 +353,10 @@ public final class QuestScreen extends Screen {
         return copy;
     }
 
-    void extractNonDockWidgets(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    void extractNonDockWidgets(GuiGraphicsExtractor graphics) {
         for (var child : children()) {
             if (child instanceof net.minecraft.client.gui.components.AbstractWidget widget
-                && !docks.owns(widget)) widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                && !docks.owns(widget)) widget.extractRenderState(graphics);
         }
     }
 
@@ -398,25 +398,15 @@ public final class QuestScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(
-        GuiGraphicsExtractor graphics,
-        int mouseX,
-        int mouseY,
-        float partialTick
-    ) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         graphics.fill(0, 0, width, height, 0xD915171C);
     }
 
     @Override
-    public void extractRenderState(
-        GuiGraphicsExtractor graphics,
-        int mouseX,
-        int mouseY,
-        float partialTick
-    ) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         docks.sample();
         buttons.reconcile();
-        renderer.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        renderer.extractRenderState(graphics);
     }
 
     public void handleOpenQuestFileResult(QuestNetwork.OpenQuestFileResultPayload result) {
