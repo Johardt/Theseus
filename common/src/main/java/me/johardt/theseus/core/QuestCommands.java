@@ -1,7 +1,7 @@
 package me.johardt.theseus.core;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import java.util.function.Supplier;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -24,17 +24,17 @@ public final class QuestCommands {
             .then(PartyRewardCommands.create(runtime))
             .then(Commands.literal("open").executes(context -> open(context.getSource(), runtime.get())))
             .then(Commands.literal("dummy")
-                .then(Commands.argument("value", StringArgumentType.string())
-                    .executes(context -> dummy(context.getSource(), StringArgumentType.getString(context, "value"), runtime.get()))))
+                .then(Commands.argument("value", StringArgument.string())
+                    .executes(context -> dummy(context.getSource(), StringArgument.getString(context, "value"), runtime.get()))))
             .then(Commands.literal("demo")
                 .executes(context -> dummy(context.getSource(), "demo_welcome", runtime.get())))
             .then(Commands.literal("claim")
-                .then(Commands.argument("quest", StringArgumentType.string())
-                    .executes(context -> claim(context.getSource(), StringArgumentType.getString(context, "quest"), runtime.get()))))
+                .then(Commands.argument("quest", StringArgument.string())
+                    .executes(context -> claim(context.getSource(), StringArgument.getString(context, "quest"), runtime.get()))))
             .then(Commands.literal("submit")
-                .then(Commands.argument("quest", StringArgumentType.string())
-                    .then(Commands.argument("task", StringArgumentType.string())
-                        .executes(context -> submit(context.getSource(), StringArgumentType.getString(context, "quest"), StringArgumentType.getString(context, "task"), runtime.get())))))
+                .then(Commands.argument("quest", StringArgument.string())
+                    .then(Commands.argument("task", StringArgument.string())
+                        .executes(context -> submit(context.getSource(), StringArgument.getString(context, "quest"), StringArgument.getString(context, "task"), runtime.get())))))
             .then(Commands.literal("reset")
                 .requires(Commands.hasPermission(GAMEMASTER))
                 .executes(context -> reset(context.getSource(), runtime.get())))

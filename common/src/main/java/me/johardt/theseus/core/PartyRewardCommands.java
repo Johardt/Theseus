@@ -1,7 +1,7 @@
 package me.johardt.theseus.core;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -17,12 +17,12 @@ final class PartyRewardCommands {
     static LiteralArgumentBuilder<CommandSourceStack> create(Supplier<QuestRuntime> runtime) {
         var root = Commands.literal("rewards").requires(Commands.hasPermission(QuestCommands.GAMEMASTER));
         for (String operation : new String[] {"inspect", "repair", "reset", "acknowledge"}) {
-            var quest = Commands.argument("quest", StringArgumentType.string());
+            var quest = Commands.argument("quest", StringArgument.string());
             if (operation.equals("inspect") || operation.equals("repair")) {
                 quest.executes(context -> run(context, runtime.get(), operation, ""));
             } else {
-                quest.then(Commands.argument("reward", StringArgumentType.string())
-                    .executes(context -> run(context, runtime.get(), operation, StringArgumentType.getString(context, "reward"))));
+                quest.then(Commands.argument("reward", StringArgument.string())
+                    .executes(context -> run(context, runtime.get(), operation, StringArgument.getString(context, "reward"))));
             }
             root.then(Commands.literal(operation).then(Commands.argument("player", UuidArgument.uuid()).then(quest)));
         }
@@ -31,7 +31,7 @@ final class PartyRewardCommands {
 
     private static int run(CommandContext<CommandSourceStack> context, QuestRuntime runtime, String operation, String reward) {
         UUID player = UuidArgument.getUuid(context, "player");
-        String id = StringArgumentType.getString(context, "quest");
+        String id = StringArgument.getString(context, "quest");
         QuestDefinition quest = runtime.catalog.quests().get(id);
         if (quest == null) {
             context.getSource().sendFailure(Component.literal("Unknown quest '" + id + "'"));
