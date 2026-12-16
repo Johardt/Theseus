@@ -14,8 +14,8 @@
 | JEI | 32.5.0.10 or newer | Optional client integration. The build uses 32.5.0.10. |
 | REI and Open Parties and Claims | Pending | The integration code compiles against the 26.3 APIs. Runtime support awaits 26.4 releases. |
 
-The release files are `theseus-neoforge-26.4-1.1.0.jar` and
-`theseus-fabric-26.4-1.1.0.jar`. Install the jar for your loader. Do not install
+The release files are `theseus-neoforge-26.4-1.1.1.jar` and
+`theseus-fabric-26.4-1.1.1.jar`. Install the jar for your loader. Do not install
 the separate `-sources.jar` files as mods.
 
 ## Quest data compatibility

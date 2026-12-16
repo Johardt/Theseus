@@ -18,8 +18,8 @@ java -version
 
 The build produces both release jars:
 
-- NeoForge: `build/libs/theseus-neoforge-26.4-1.1.0.jar`
-- Fabric: `fabric/build/libs/theseus-fabric-26.4-1.1.0.jar`
+- NeoForge: `build/libs/theseus-neoforge-26.4-1.1.1.jar`
+- Fabric: `fabric/build/libs/theseus-fabric-26.4-1.1.1.jar`
 
 Install the jar for your loader along with Resourceful Lib. Fabric also requires
 Fabric API. Olympus is bundled in both jars; Resourceful Config, OPAC, JEI, and
