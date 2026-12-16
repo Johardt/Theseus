@@ -5,8 +5,8 @@
 | Part | Supported target | Notes |
 | --- | --- | --- |
 | Minecraft | 26.2 | The mod metadata accepts this version only. |
-| Loader | NeoForge 26.2.0.86+ or Fabric Loader 0.19.3+ | Use the jar for your loader; Fabric requires Fabric API for 26.2. |
-| Fabric API | 0.161.0+26.2 or newer for 26.2 | Required with the Fabric jar. |
+| Loader | NeoForge 26.2.0.95+ or Fabric Loader 0.20.1+ | Use the jar for your loader; Fabric requires Fabric API for 26.2. |
+| Fabric API | 0.161.2+26.2 or newer for 26.2 | Required with the Fabric jar. |
 | Java | 25 | Use Java 25 for Gradle and the game. |
 | Resourceful Lib | 5.0.0 or newer | Required on the client and server. The build uses 5.0.4. |
 | Olympus | 1.9.4 or newer | Required on the client and included in the release jar. The build uses 1.9.4. |
