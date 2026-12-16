@@ -15,8 +15,8 @@
 | REI | 26.2 or newer | Optional client integration. The build uses 26.2.821. |
 | Open Parties and Claims | 0.31.6 or newer for 26.2 | Optional server integration for its built-in parties; not required on Theseus clients. |
 
-The release files are `theseus-neoforge-26.2-1.1.0.jar` and
-`theseus-fabric-26.2-1.1.0.jar`. Install the jar for your loader. Do not install
+The release files are `theseus-neoforge-26.2-1.1.1.jar` and
+`theseus-fabric-26.2-1.1.1.jar`. Install the jar for your loader. Do not install
 the separate `-sources.jar` files as mods.
 
 ## Quest data compatibility
