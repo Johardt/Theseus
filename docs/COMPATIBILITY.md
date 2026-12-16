@@ -16,8 +16,8 @@
 | Forge Config API Port | 26.3.1 | Fabric OPAC dependency; overrides its outdated 26.2 dependency in development runs. |
 | Open Parties and Claims | 0.33.0 or newer for 26.3 | Optional server integration for its built-in parties; not required on Theseus clients. |
 
-The release files are `theseus-neoforge-26.3-1.1.0.jar` and
-`theseus-fabric-26.3-1.1.0.jar`. Install the jar for your loader. Do not install
+The release files are `theseus-neoforge-26.3-1.1.1.jar` and
+`theseus-fabric-26.3-1.1.1.jar`. Install the jar for your loader. Do not install
 the separate `-sources.jar` files as mods.
 
 ## Quest data compatibility
