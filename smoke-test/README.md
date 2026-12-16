@@ -33,7 +33,7 @@ Also test startup without OPAC. Full behavior is in [shared quests](../docs/PART
 
 ## Requirements
 
-Use Java 25, Minecraft 26.3, and either NeoForge 26.3.0.95+ or Fabric Loader 0.20.1+
+Use Java 25, Minecraft 26.3, and either NeoForge 26.3.0.119+ or Fabric Loader 0.20.1+
 with Fabric API for 26.3. Resourceful Lib
 6.0.1 or newer is required. The release jar includes Olympus. Use the same Theseus
 jar on the client and server.
