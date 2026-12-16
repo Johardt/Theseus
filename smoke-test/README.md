@@ -1,4 +1,4 @@
-# Theseus 1.1.0 smoke-test kit
+# Theseus 1.1.1 smoke-test kit
 
 ## OPAC shared progress pass
 
@@ -49,8 +49,8 @@ instance using the matching loader (client and, for the dedicated-server pass be
 
 The artifacts are:
 
-- NeoForge: `build/libs/theseus-neoforge-26.1.2-1.1.0.jar`
-- Fabric: `fabric/build/libs/theseus-fabric-26.1.2-1.1.0.jar`
+- NeoForge: `build/libs/theseus-neoforge-26.1.2-1.1.1.jar`
+- Fabric: `fabric/build/libs/theseus-fabric-26.1.2-1.1.1.jar`
 
 Repeat this smoke test with each loader. Copy the matching JAR and Resourceful Lib into the instance's `mods/` directory,
 launch the instance, create a test world, and continue with the steps below. In a
